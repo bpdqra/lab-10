@@ -1,0 +1,908 @@
+:root {
+  --bg: #f4f7fb;
+  --white: #ffffff;
+  --sidebar: #161d31;
+  --sidebar-hover: #242e4c;
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.sp-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Левая панель (Sidebar) */
+.sp-sidebar {
+  width: 245px;
+  background: var(--sidebar);
+  color: #fff;
+  padding: 22px 14px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.sp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 18px;
+}
+
+.sp-brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.sp-brand-title {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.sp-brand-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.sp-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.sp-nav-item:hover {
+  background: var(--sidebar-hover);
+  color: #fff;
+}
+
+.sp-nav-item.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Основная область */
+.sp-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Верхняя панель (Header) */
+.sp-topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sp-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Поиск и фильтр предметов */
+.sp-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 580px;
+}
+
+.sp-search-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.sp-search-input-wrap i {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sp-search-input {
+  width: 100%;
+  padding: 9px 32px 9px 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 13px;
+  outline: none;
+}
+
+.sp-search-input:focus {
+  border-color: var(--blue);
+  background: var(--white);
+}
+
+.sp-search-clear {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sp-subject-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sp-subject-select-wrap i {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.sp-subject-select {
+  padding: 9px 14px 9px 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+}
+
+.sp-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sp-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sp-add-btn:hover {
+  background: var(--blue-hover);
+}
+
+.sp-bell-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.sp-bell-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.sp-profile-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sp-profile-role {
+  font-size: 11px;
+  color: var(--muted);
+}
+/* Двухколоночная сетка контента */
+.sp-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sp-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.sp-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Вкладки периодов и выбор даты (ScheduleTabs) */
+.sp-schedule-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sp-tabs-group {
+  display: flex;
+  background: var(--white);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.sp-tab-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sp-tab-btn.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.sp-date-nav {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: var(--shadow);
+}
+
+.sp-date-arrow {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sp-date-arrow:hover {
+  background: #f1f5f9;
+  color: var(--text);
+}
+
+.sp-date-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sp-date-display i {
+  color: var(--blue);
+}
+
+/* Карточки занятий */
+.sp-lessons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: 0.2s;
+}
+
+.sp-lesson-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.card-blue { background: #eff6ff; border-left: 5px solid #2563eb; }
+.card-green { background: #ecfdf5; border-left: 5px solid #10b981; }
+.card-orange { background: #fffbeb; border-left: 5px solid #f59e0b; }
+.card-red { background: #fef2f2; border-left: 5px solid #ef4444; }
+.card-purple { background: #f5f3ff; border-left: 5px solid #8b5cf6; }
+
+.sp-lesson-card.is-done {
+  opacity: 0.72;
+}
+
+.sp-lesson-card.is-done .sp-lesson-title {
+  text-decoration: line-through;
+}
+
+.sp-lesson-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  min-width: 48px;
+}
+
+.sp-lesson-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.icon-blue { background: #dbeafe; color: #2563eb; }
+.icon-green { background: #d1fae5; color: #059669; }
+.icon-orange { background: #fef3c7; color: #d97706; }
+.icon-red { background: #fee2e2; color: #dc2626; }
+.icon-purple { background: #ede9fe; color: #7c3aed; }
+
+.sp-lesson-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-lesson-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.sp-lesson-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sp-type-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.tag-blue { background: #dbeafe; color: #1d4ed8; }
+.tag-green { background: #d1fae5; color: #047857; }
+.tag-orange { background: #fef3c7; color: #b45309; }
+.tag-red { background: #fee2e2; color: #b91c1c; }
+.tag-purple { background: #ede9fe; color: #6d28d9; }
+
+.sp-lesson-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-pill-btn {
+  padding: 7px 16px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 105px;
+  justify-content: center;
+}
+
+.btn-now { background: #10b981; color: #fff; }
+.btn-start { background: #2563eb; color: #fff; }
+.btn-mark { background: #fff; color: var(--text); border: 1px solid var(--border); }
+.btn-done { background: #dcfce7; color: #15803d; }
+
+.sp-more-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sp-more-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #dc2626;
+}
+
+.sp-empty {
+  background: var(--white);
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.sp-empty i {
+  font-size: 34px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Нижний ряд статистики */
+.sp-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.sp-stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.sp-stat-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.sp-stat-badge.blue { background: #eff6ff; color: #2563eb; }
+.sp-stat-badge.green { background: #ecfdf5; color: #10b981; }
+.sp-stat-badge.orange { background: #fffbeb; color: #f59e0b; }
+.sp-stat-badge.purple { background: #f5f3ff; color: #8b5cf6; }
+
+.sp-stat-val {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sp-stat-lbl {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Правые виджеты: Календарь и Задачи */
+.sp-widget-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.sp-calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.sp-calendar-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sp-calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sp-calendar-nav button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: #f1f5f9;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sp-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.sp-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.sp-cal-day {
+  position: relative;
+  height: 34px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-cal-day:hover:not(:disabled) {
+  background: #eff6ff;
+  color: var(--blue);
+}
+
+.sp-cal-day.muted {
+  color: #cbd5e1;
+  cursor: default;
+}
+
+.sp-cal-day.selected {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+.sp-cal-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+/* Ближайшие задачи */
+.sp-tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sp-tasks-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sp-tasks-all {
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+}
+
+.sp-task-item:last-child {
+  border-bottom: none;
+}
+
+.sp-task-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-task-text.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.sp-prio {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.prio-red { background: #fee2e2; color: #dc2626; }
+.prio-green { background: #dcfce7; color: #16a34a; }
+.prio-orange { background: #fef3c7; color: #d97706; }
+
+.sp-task-date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Модальное окно */
+.sp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.sp-modal {
+  background: var(--white);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 440px;
+  padding: 22px;
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
+}
+
+.sp-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sp-modal-head button {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sp-field {
+  margin-bottom: 12px;
+}
+
+.sp-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.sp-field input,
+.sp-field select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+  outline: none;
+}
+
+.sp-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sp-field-row.three {
+  grid-template-columns: 1.2fr 1fr 1fr;
+}
+
+.sp-form-err {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.sp-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sp-btn-cancel {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sp-btn-submit {
+  padding: 8px 18px;
+  border: none;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .sp-content-grid {
+    grid-template-columns: 1fr;
+  }
+  .sp-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .sp-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 900;
+    transform: translateX(-100%);
+  }
+  .sp-sidebar.open {
+    transform: translateX(0);
+  }
+  .sp-burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-profile-info {
+    display: none;
+  }
+}
+/* Исправление текста в календаре, карточек и статистики */
+.sp-cal-day {
+  color: var(--text) !important;
+}
+.sp-cal-day.muted {
+  color: #cbd5e1 !important;
+}
+.sp-cal-day.selected {
+  color: #ffffff !important;
+}
+
+.sp-lesson-body {
+  text-align: left;
+}
+
+.sp-search-bar {
+  max-width: none;
+  flex: 1;
+}
+
+.sp-stats-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sp-stat-card {
+  padding: 12px;
+  gap: 10px;
+}
+
+.sp-stat-val {
+  font-size: 16px;
+}
+
+.sp-stat-lbl {
+  font-size: 11px;
+}
